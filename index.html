@@ -187,9 +187,9 @@
             }, 4.3);
           flowers.push({ cx, cy, index, petals });
 
-          const stemEndX = 225 + (cx - 225) * .22;
+          const stemEndX = 225;
           const stemStartY = cy + 15;
-          const stemEndY = 626;
+          const stemEndY = 653;
           addGrid(cells.stems,
             { x0: Math.min(cx, stemEndX) - 4, x1: Math.max(cx, stemEndX) + 4, y0: stemStartY, y1: stemEndY },
             (x, y) => {
@@ -363,7 +363,7 @@
       }
 
       function drawShoots(t) {
-        const grow = smoothstep(.28, 2.8, t);
+        const grow = smoothstep(.28, 1.05, t) * (1 - smoothstep(1.25, 2.35, t));
         if (grow <= 0) return;
         ctx.save();
         ctx.globalAlpha = grow;
@@ -446,7 +446,7 @@
         const point = (x, y) => bouquetPoint(x, y, sway);
         const stemProgress = smoothstep(.95, 3.2, currentTime);
         if (stemProgress > 0) {
-          drawCells(cells.stems, point, stemProgress, 626 - 366 * stemProgress);
+          drawCells(cells.stems, point, stemProgress, 653 - 393 * stemProgress);
         }
         const wrap = smoothstep(1.2, 3.2, currentTime);
         drawCells(cells.paper, point, wrap);
